@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Intermediate Student Marks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .container {
+            background: #fff;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 60%;
+        }
+
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        label {
+            display: inline-block;
+            width: 200px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input[type="number"] {
+            padding: 6px;
+            width: 150px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .result-container {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 10px;
+        }
+
+        .result-container h3 {
+            margin: 5px 0;
+            color: #2c3e50;
+        }
+
+        .pass { color: green; font-weight: bold; }
+        .fail { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Intermediate Student Marks</h1>
+    <hr>
+
+    <!-- Student Details -->
+    <div class="container">
+        <h2>Student Details</h2>
+        <label for="name">Student Name:</label>
+        <input type="text" id="name" required><br><br>
+
+        <label for="roll">Roll Number:</label>
+        <input type="text" id="roll" required><br><br>
+    </div>
+
+    <!-- 1st Year Marks -->
+    <div class="container">
+        <h2>1st Year Marks</h2>
+        <label>Sanskrit:</label>
+        <input type="number" id="sanskrit1" min="0" max="100" required><br><br>
+
+        <label>English - I:</label>
+        <input type="number" id="english1" min="0" max="100" required><br><br>
+
+        <label>Mathematics - 1A:</label>
+        <input type="number" id="maths1a" min="0" max="75" required><br><br>
+
+        <label>Mathematics - 1B:</label>
+        <input type="number" id="maths1b" min="0" max="75" required><br><br>
+
+        <label>Physics:</label>
+        <input type="number" id="physics1" min="0" max="60" required><br><br>
+
+        <label>Chemistry:</label>
+        <input type="number" id="chemistry1" min="0" max="60" required><br><br>
+
+        <button type="button" onclick="calculateFirstYear()">Calculate 1st Year</button>
+
+        <!-- Result Container for 1st Year -->
+        <div class="result-container">
+            <h3 id="result1">1st Year Result</h3>
+            <div id="subjectResult1"></div>
+        </div>
+    </div>
+
+    <!-- 2nd Year Marks -->
+    <div class="container">
+        <h2>2nd Year Marks</h2>
+        <label>Sanskrit:</label>
+        <input type="number" id="sanskrit2" min="0" max="100" required><br><br>
+
+        <label>English - II:</label>
+        <input type="number" id="english2" min="0" max="100" required><br><br>
+
+        <label>Mathematics - 2A:</label>
+        <input type="number" id="maths2a" min="0" max="75" required><br><br>
+
+        <label>Mathematics - 2B:</label>
+        <input type="number" id="maths2b" min="0" max="75" required><br><br>
+
+        <label>Physics:</label>
+        <input type="number" id="physics2" min="0" max="60" required><br><br>
+
+        <label>Chemistry:</label>
+        <input type="number" id="chemistry2" min="0" max="60" required><br><br>
+
+        <button type="button" onclick="calculateSecondYear()">Calculate 2nd Year</button>
+
+        <!-- Result Container for 2nd Year -->
+        <div class="result-container">
+            <h3 id="result2">2nd Year Result</h3>
+            <div id="subjectResult2"></div>
+        </div>
+    </div>
+
+    <!-- Final Results -->
+    <div class="container">
+        <h2>Final Result</h2>
+        <button type="button" onclick="calculateFinal()">Calculate Final Result</button>
+
+        <!-- Result Container for Final -->
+        <div class="result-container">
+            <h3 id="finalResult">Final Result</h3>
+        </div>
+    </div>
+
+    <script>
+        let y1 = 0, y1Max = 470, y2 = 0, y2Max = 470;
+
+        function subjectStatus(mark, passMark=35) {
+            return mark >= passMark ? `<span class='pass'>Pass</span>` : `<span class='fail'>Fail</span>`;
+        }
+
+        function calculateFirstYear() {
+            const subjects = {
+                "Sanskrit": parseInt(document.getElementById("sanskrit1").value) || 0,
+                "English - I": parseInt(document.getElementById("english1").value) || 0,
+                "Mathematics - 1A": parseInt(document.getElementById("maths1a").value) || 0,
+                "Mathematics - 1B": parseInt(document.getElementById("maths1b").value) || 0,
+                "Physics": parseInt(document.getElementById("physics1").value) || 0,
+                "Chemistry": parseInt(document.getElementById("chemistry1").value) || 0
+            };
+
+            y1 = Object.values(subjects).reduce((a,b)=>a+b,0);
+            let y1Percent = (y1 / y1Max) * 100;
+
+            document.getElementById("result1").innerHTML =
+                `1st Year Total: ${y1} / ${y1Max}<br>Percentage: ${y1Percent.toFixed(2)}%`;
+
+            let resHtml = "";
+            for (let sub in subjects) {
+                resHtml += `${sub}: ${subjects[sub]} - ${subjectStatus(subjects[sub])}<br>`;
+            }
+            document.getElementById("subjectResult1").innerHTML = resHtml;
+        }
+
+        function calculateSecondYear() {
+            const subjects = {
+                "Sanskrit": parseInt(document.getElementById("sanskrit2").value) || 0,
+                "English - II": parseInt(document.getElementById("english2").value) || 0,
+                "Mathematics - 2A": parseInt(document.getElementById("maths2a").value) || 0,
+                "Mathematics - 2B": parseInt(document.getElementById("maths2b").value) || 0,
+                "Physics": parseInt(document.getElementById("physics2").value) || 0,
+                "Chemistry": parseInt(document.getElementById("chemistry2").value) || 0
+            };
+
+            y2 = Object.values(subjects).reduce((a,b)=>a+b,0);
+            let y2Percent = (y2 / y2Max) * 100;
+
+            document.getElementById("result2").innerHTML =
+                `2nd Year Total: ${y2} / ${y2Max}<br>Percentage: ${y2Percent.toFixed(2)}%`;
+
+            let resHtml = "";
+            for (let sub in subjects) {
+                resHtml += `${sub}: ${subjects[sub]} - ${subjectStatus(subjects[sub])}<br>`;
+            }
+            document.getElementById("subjectResult2").innerHTML = resHtml;
+        }
+
+        function calculateFinal() {
+            if (y1 === 0 || y2 === 0) {
+                alert("Please calculate both 1st and 2nd year results first.");
+                return;
+            }
+            let finalTotal = y1 + y2;
+            let finalMax = y1Max + y2Max;
+            let finalPercent = (finalTotal / finalMax) * 100;
+
+            document.getElementById("finalResult").innerHTML =
+                `Grand Total: ${finalTotal} / ${finalMax}<br>Overall Percentage: ${finalPercent.toFixed(2)}%`;
+        }
+    </script>
+</body>
+</html>

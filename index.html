@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Marks calculator</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; 
+             background: url('https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80') 
+                         no-repeat center center fixed; 
+             background-size: cover; 
+             display: flex; align-items: center; justify-content: center; height: 100vh;">
+
+  <div style="background-color: rgba(255, 255, 255, 0.95); 
+              padding: 40px 30px; border-radius: 15px; 
+              box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); 
+              width: 300px; text-align: center;">
+              
+    <h2 style="margin-bottom: 25px; color: #333;">Student marks calculator</h2>
+
+    <form id="loginForm" method="post" action="{{ url_for('login') }}">
+      <!-- Remove the next line if not using Flask-WTF -->
+      {# {{ form.csrf_token }} #}
+
+      <input type="text" name="username" placeholder="Enter Username" required 
+             style="width: 100%; padding: 10px; margin-bottom: 15px; 
+                    border: 1px solid #ccc; border-radius: 5px; font-size: 14px;">
+
+      <input type="password" name="password" placeholder="Enter Password" required 
+             style="width: 100%; padding: 10px; margin-bottom: 15px; 
+                    border: 1px solid #ccc; border-radius: 5px; font-size: 14px;">
+
+      <select name="path" required 
+              style="width: 100%; padding: 10px; margin-bottom: 20px; 
+                     border: 1px solid #ccc; border-radius: 5px; font-size: 14px;">
+        <option value="">-- Select Education Path --</option>
+        <option value="ssc">SSC</option>
+        <option value="inter">INTER</option>
+      </select>
+
+      <button type="submit" 
+              style="width: 100%; padding: 10px; background-color: #4CAF50; 
+                     border: none; color: white; font-size: 16px; 
+                     border-radius: 5px; cursor: pointer;">
+        Login
+      </button>
+    </form>
+  </div>
+
+</body>
+</html>
