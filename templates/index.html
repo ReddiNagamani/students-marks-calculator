@@ -3,8 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <title>Student Marks calculator</title>
+  <style>
+    body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: url("https://picsum.photos/1600/900") no-repeat center center fixed;
+  background-color: #66a6ff;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  background: rgba(215, 248, 30, 0.9);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  width: 300px;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.login-box label {
+  display: block;
+  text-align: left;
+  margin: 10px 0 5px;
+  font-weight: bold;
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cffb0d;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.login-box input[type="submit"],
+.login-box input[type="reset"] {
+  width: 48%;
+  padding: 10px;
+  margin: 5px 1%;
+  border: none;
+  border-radius: 6px;
+  background: #66a6ff;
+  color: rgb(228, 251, 23);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.login-box input[type="submit"]:hover,
+.login-box input[type="reset"]:hover {
+  background: #558de8;
+}
+  </style>
 </head>
-<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; 
+<body 
+    style="margin: 0; padding: 0; font-family: Arial, sans-serif; 
              background: url('https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=80') 
                          no-repeat center center fixed; 
              background-size: cover; 
@@ -20,11 +84,11 @@
     <form id="loginForm" method="post" action="{{ url_for('login') }}">
       <!-- Remove the next line if not using Flask-WTF -->
 
-      <input type="text" name="username" placeholder="Enter Username" required 
+      <input type="student name" name="student name" placeholder="student name" required 
              style="width: 100%; padding: 10px; margin-bottom: 15px; 
                     border: 1px solid #ccc; border-radius: 5px; font-size: 14px;">
 
-      <input type="password" name="password" placeholder="Enter Password" required 
+      <input type="set your password" name="set your password" placeholder="set your Password" required 
              style="width: 100%; padding: 10px; margin-bottom: 15px; 
                     border: 1px solid #ccc; border-radius: 5px; font-size: 14px;">
 
@@ -40,7 +104,7 @@
               style="width: 100%; padding: 10px; background-color: #4CAF50; 
                      border: none; color: white; font-size: 16px; 
                      border-radius: 5px; cursor: pointer;">
-        Login
+        Register
       </button>
     </form>
   </div>
