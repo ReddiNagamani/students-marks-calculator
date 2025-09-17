@@ -11,19 +11,19 @@ def home():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        username = request.form.get("username")
-        password = request.form.get("password")
+        student_name = request.form.get("student name")
+        your_password = request.form.get("set your password")
         path = request.form.get("path")  # ✅ Capture SSC or INTER selection
 
-        if username and password:
+        if student_name and your_password:
             if path == "ssc":
-                return redirect(url_for('ssc', user=username))
+                return redirect(url_for('ssc', user=student_name))
             elif path == "inter":
-                return redirect(url_for('inter', user=username))
+                return redirect(url_for('inter', user=student_name))
             else:
                 return render_template("index.html", error="Please select a valid path")
         else:
-            return render_template("index.html", error="Please enter both username and password")
+            return render_template("index.html", error="Please enter both student name and set your password")
 
     return render_template("index.html")
 

@@ -19,13 +19,12 @@
 
     <form id="loginForm" method="post" action="{{ url_for('login') }}">
       <!-- Remove the next line if not using Flask-WTF -->
-      {# {{ form.csrf_token }} #}
 
-      <input type="text" name="username" placeholder="Enter Username" required 
+      <input type="student name" name="student name" placeholder="student name" required 
              style="width: 100%; padding: 10px; margin-bottom: 15px; 
                     border: 1px solid #ccc; border-radius: 5px; font-size: 14px;">
 
-      <input type="password" name="password" placeholder="Enter Password" required 
+      <input type="set your password" name="set your password" placeholder="set your Password" required 
              style="width: 100%; padding: 10px; margin-bottom: 15px; 
                     border: 1px solid #ccc; border-radius: 5px; font-size: 14px;">
 
@@ -41,7 +40,7 @@
               style="width: 100%; padding: 10px; background-color: #4CAF50; 
                      border: none; color: white; font-size: 16px; 
                      border-radius: 5px; cursor: pointer;">
-        Login
+        Register
       </button>
     </form>
   </div>
