@@ -1,0 +1,88 @@
+ body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #d10c85, #4271af);
+      color: #eaf914;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      width: 400px;
+      padding: 30px 40px;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 700;
+      text-shadow: 1px 1px 5px rgba(225, 217, 217, 0.4);
+      font-size: 1.8rem;
+    }
+
+    h2 {
+      border-bottom: 2px solid #63a4ff;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #e0fb2e;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      box-sizing: border-box;
+      background: rgba(95, 209, 24, 0.25);
+      color: #f6e315;
+      transition: background 0.3s ease;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="number"]::placeholder {
+      color: #d8e617;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      background: #1e90ff;
+      color: rgb(235, 255, 19);
+      box-shadow: 0 4px 14px rgba(246, 250, 17, 0.7);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background: #ddec0f;
+      box-shadow: 0 6px 20px rgba(223, 244, 35, 0.9);
+    }
